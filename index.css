@@ -12,12 +12,8 @@ body {
     width: 100%;
     height: 100vh;
 
-    background-image: url(sunset.jpg);
-
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    position: relative;
+    isolation: isolate;
 
     display: flex;
     justify-content: center;
@@ -28,53 +24,128 @@ body {
     overflow: hidden;
 }
 
+.home::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+
+    background-image: url("sunset.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    z-index: -1;
+    transition: transform 0.2s ease-out;
+
+    transform: translate(var(--move-x, 0px), var(--move-y, 0px)) scale(1.08);
+}
+
+
 .content {
     color: #FFFFFF;
 }
 
 .welcome {
+    display: inline-block;
     color: #FFD166;
     font-size: 14px;
-    letter-spacing: 4px;
+    font-weight: bold;
+    letter-spacing: 5px;
     margin-bottom: 20px;
-    text-shadow: 1px 1px 4px black;
+    padding: 8px 18px;
+
+    border: 1px solid rgba(255, 209, 102, 0.4);
+    border-radius: 25px;
+    background: rgba(36, 28, 37, 0.25);
+
+    text-shadow: 0 0 10px #FF9F43;
+    box-shadow: 0 0 15px rgba(255, 159, 67, 0.2);
 }
 
-h1 {
+
+.content h1 {
     color: #FFFFFF;
     font-size: 48px;
+    line-height: 1.3;
+    overflow-wrap: break-word;
     margin-bottom: 15px;
-    text-shadow: 2px 2px 6px black;
+
+    text-shadow:
+        0 0 8px #FFD166,
+        0 0 18px #FF9F43,
+        0 0 35px #FF6B35,
+        2px 2px 6px black;
 }
 
-h2 {
-    color: #ffe6b3;
-    font-size: 22px;
+.content h1 span {
+    color: #FFD166;
+
+    text-shadow:
+        0 0 10px #FFD166,
+        0 0 25px #FF9F43,
+        0 0 45px #FF6B35;
+}
+
+.content h2 {
+    color: #FFF4E6;
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
     margin-bottom: 15px;
-    text-shadow: 1px 1px 4px black;
+
+    text-shadow: 0 2px 5px black;
+}
+
+.content h2 span {
+    color: #FFD166;
+    text-shadow:
+        0 0 8px rgba(255, 209, 102, 0.7),
+        0 0 15px rgba(255, 159, 67, 0.4);
 }
 
 .description {
-    color: #FFFFFF;
-    font-size: 16px;
+    color: #FFF4E6;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
     margin-bottom: 30px;
-    text-shadow: 1px 1px 4px black;
+
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.5),
+        0 0 12px rgba(255, 209, 102, 0.5),
+        1px 1px 4px black;
 }
+
+/* SUNSET 3D EXPLORE BUTTON */
 
 .btn {
     display: inline-block;
-    padding:  12px 25px;
-    background-color: #d18b58;
-    color: white;
-    border-radius: 25px;
-    border-radius: 5px;
+    padding: 14px 30px;
+
+    background: linear-gradient(135deg, #FF6B35, #FFD166);
+    color: #241C25;
+
+    border: 1px solid #FFE6B3;
+    border-radius: 30px;
+
+    font-size: 15px;
     font-weight: bold;
-    transition: 0.3s;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    box-shadow:
+        0 5px 15px rgba(255, 159, 67, 0.4),
+        0 0 15px rgba(255, 209, 102, 0.2);
+
+    transition: all 0.3s ease;
 }
 
 .btn:hover {
-    background-color: #A85D32;
-    transform: scale(1.05);
+    transform: translateY(-6px) scale(1.06);
+
+    box-shadow:
+        0 10px 25px rgba(255, 159, 67, 0.6),
+        0 0 30px rgba(255, 209, 102, 0.7);
 }
 
 
@@ -118,10 +189,161 @@ h2 {
     text-decoration: none;
     font-size: 15px;
     font-weight: bold;
-    transition: 0.3s;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: #FFD166;
+    box-shadow: 0 0 8px #FF9F43;
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover::after,
+.navbar nav a.active::after {
+    width: 100%;
 }
 
 .navbar nav a:hover,
 .navbar nav a.active {
     color: #FFD166;
 }
+
+
+
+
+
+/* FLOATING SUNSET PARTICLES */
+
+.sunset-particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -20px;
+    width: 5px;
+    height: 5px;
+    background: #FFD166;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #FF9F43;
+    animation: floatParticle 8s linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh);
+        opacity: 0;
+    }
+}
+
+/* RESPONSIVE DESIGN - TABLET */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px 3%;
+    }
+
+    .navbar nav {
+        gap: 18px;
+        padding: 12px 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .content h1 {
+        font-size: 36px;
+    }
+
+    .content h2 {
+        font-size: 19px;
+    }
+
+    .description {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+    .welcome {
+        font-size: 12px;
+        letter-spacing: 3px;
+    }
+}
+
+/* RESPONSIVE DESIGN - MOBILE */
+
+@media screen and (max-width: 480px) {
+
+    .navbar {
+        padding: 15px 10px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .navbar nav {
+    width: 100%;
+    gap: 8px;
+    padding: 12px 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .home {
+        min-height: 100vh;
+        height: auto;
+        padding: 160px 15px 40px;
+    }
+
+    .content h1 {
+        font-size: 30px;
+    }
+
+    .content h2 {
+        font-size: 16px;
+    }
+
+    .description {
+        font-size: 14px;
+        letter-spacing: 0.5px;
+    }
+
+    .welcome {
+        font-size: 10px;
+        letter-spacing: 2px;
+        padding: 7px 12px;
+    }
+
+    .btn {
+        padding: 12px 22px;
+        font-size: 13px;
+    }
+}
+

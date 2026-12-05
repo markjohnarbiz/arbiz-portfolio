@@ -9,6 +9,15 @@
 </head>
 
 <body>
+    <div class="sunset-particles"></div>
+
+
+
+
+
+
+
+
 
     <!-- NAVIGATION -->
     <header class="navbar">
@@ -20,10 +29,20 @@
             <a href="index.html">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
-            <a href="#projects">Projects</a>
+        
             <a href="#education">Education</a>
             <a href="#contact">Contact</a>
         </nav>
+
+        <button id="themeToggle">
+        ☀️ Light Mode
+        </button>
+
+
+
+
+
+
     </header>
 
     <!-- ABOUT -->
@@ -41,6 +60,12 @@
                 <h1>About Me</h1>
 
                 <h2>Hello! I'm Mark John G. Arbiz</h2>
+                <p class="typing-text">
+                I am a <span id="typing"></span>
+                 </p>
+
+
+
 
                 <p>
                     I am a BSIT student who is passionate about
@@ -62,10 +87,8 @@
     </section>
 
 
-
-
-    <!-- OTHER SECTIONS !-->
-    <section id="skills" class="skills-section">
+<!-- SKILLS SECTION -->
+<section id="skills" class="skills-section">
     <p class="subtitle">WHAT I CAN DO</p>
     <h1>My Skills</h1>
 
@@ -74,68 +97,40 @@
         <div class="skill-card">
             <h2>HTML</h2>
             <p>Creating the structure of websites.</p>
+            <div class="skill-bar">
+                <div class="skill-progress" data-progress="80"></div>
+            </div>
         </div>
 
         <div class="skill-card">
             <h2>CSS</h2>
             <p>Designing and styling web pages.</p>
+            <div class="skill-bar">
+                <div class="skill-progress" data-progress="55"></div>
+            </div>
         </div>
 
         <div class="skill-card">
             <h2>C++</h2>
             <p>Learning programming fundamentals.</p>
+            <div class="skill-bar">
+                <div class="skill-progress" data-progress="50"></div>
+            </div>
         </div>
 
         <div class="skill-card">
             <h2>Java</h2>
             <p>Understanding object-oriented programming.</p>
+            <div class="skill-bar">
+                <div class="skill-progress" data-progress="45"></div>
+            </div>
         </div>
 
         <div class="skill-card">
             <h2>Computer Hardware</h2>
             <p>Basic knowledge of computer components.</p>
-        </div>
-
-    </div>
-</section>
-
-
-
-
-
-    <section id="projects" class="projects-section">
-    <p class="subtitle">MY RECENT WORK</p>
-    <h1>My Projects</h1>
-
-    <div class="projects-container">
-
-        <div class="project-card">
-            <div class="project-image">
-                <img src="project1.jpg" alt="Portfolio Website">
-            </div>
-            <div class="project-info">
-                <h2>Personal Portfolio</h2>
-                <p>A personal website showcasing my profile, skills, and projects.</p>
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div class="project-image">
-                <img src="project2.jpg" alt="Programming Project">
-            </div>
-            <div class="project-info">
-                <h2>Programming Activity</h2>
-                <p>A programming project created while learning coding fundamentals.</p>
-            </div>
-        </div>
-
-        <div class="project-card">
-            <div class="project-image">
-                <img src="project3.jpg" alt="Web Design Project">
-            </div>
-            <div class="project-info">
-                <h2>Web Design</h2>
-                <p>A simple web design project using HTML and CSS.</p>
+            <div class="skill-bar">
+                <div class="skill-progress" data-progress="90"></div>
             </div>
         </div>
 
@@ -144,6 +139,9 @@
 
 
 
+
+
+   
 
 
     <section id="education" class="education-section">
@@ -194,20 +192,33 @@
         <div class="contact-card">
             <h2>Email</h2>
             <p>markjohnarbiz123@gmail.com</p>
+            <button id="copyEmail"> Copy Email </button>
         </div>
 
         <div class="contact-card">
             <h2>Facebook</h2>
             <p>Mark John Gerona Arbiz</p>
+            <button id="copyFacebook"> Copy Facebook </button>
         </div>
 
         <div class="contact-card">
             <h2>Phone</h2>
             <p>09345943520</p>
+            <button id="copyPhone"> Copy Phone </button>
         </div>
 
     </div>
 </section>
+
+
+<button id="backToTop" title="Back to Top">
+    ↑
+</button>
+
+
+
+<script src="index1.js"></script>
+
 
 </body>
 </html>
