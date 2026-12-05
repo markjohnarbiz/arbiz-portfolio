@@ -1,4 +1,3 @@
-
 const typingElement = document.getElementById("typing");
 
 const words = [
@@ -9,7 +8,7 @@ const words = [
 
 let wordIndex = 0;
 let charIndex = 0;
-let deleting = false;
+let deleting = false;                   
 
 function typeEffect() {
     const currentWord = words[wordIndex];
@@ -39,9 +38,6 @@ function typeEffect() {
 if (typingElement) {
     typeEffect();
 }
-
-
-
 
 // SUNSET SCROLL REVEAL
 
@@ -111,16 +107,6 @@ if (backToTop) {
     });
 }
 
-
-
-
-
-
-
-
-
-
-
 // SUNSET DARK / LIGHT MODE
 
 const themeToggle = document.getElementById("themeToggle");
@@ -183,8 +169,6 @@ if (copyEmailButton) {
     });
 }
 
-
-
 // COPY FACEBOOK FUNCTION
 
 const copyFacebookButton = document.getElementById("copyFacebook");
@@ -207,7 +191,6 @@ if (copyFacebookButton) {
     });
 }
 
-
 // COPY PHONE FUNCTION
 
 const copyPhoneButton = document.getElementById("copyPhone");
@@ -229,14 +212,6 @@ if (copyPhoneButton) {
         }
     });
 }
-
-
-
-
-
-
-
-
 
 // HOME PAGE MOUSE PARALLAX EFFECT
 

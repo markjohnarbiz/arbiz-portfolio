@@ -1,4 +1,3 @@
-
 /* GENERAL SETTINGS */
 * {
     margin: 0;
@@ -99,7 +98,6 @@ section p {
     background-repeat: no-repeat;
 }
 
-
 #education {
     background-image:
         linear-gradient(rgba(36, 28, 37, 0.65), rgba(36, 28, 37, 0.65)),
@@ -117,11 +115,6 @@ section p {
     background-position: center;
     background-repeat: no-repeat;
 }
-
-
-
-
-
 
 /* ABOUT SECTION */
 .about-container {
@@ -204,11 +197,6 @@ section p {
     }
 }
 
-
-
-
-
-
 /* SKILLS SECTION */
 .skills-section {
     align-items: center;
@@ -262,14 +250,6 @@ section p {
     }
 }
 
-
-
-
-
-
-
-
-
 /* EDUCATION SECTION */
 .education-section {
     align-items: center;
@@ -317,10 +297,6 @@ section p {
     color: #FFE6B3;
     font-size: 15px;
 }
-
-
-
-
 
 /* CONTACT SECTION */
 .contact-section {
@@ -372,11 +348,6 @@ section p {
     }
 }
 
-
-
-
-
-
 /* SUNSET TYPING ANIMATION */
 
 .typing-text {
@@ -403,8 +374,6 @@ section p {
     }
 }
 
-
-
 /* SUNSET SCROLL REVEAL */
 
 .reveal {
@@ -417,8 +386,6 @@ section p {
     opacity: 1;
     transform: translateY(0);
 }
-
-
 
 /* SUNSET GOLDEN GLOW BUTTON */
 
@@ -435,9 +402,6 @@ button:hover,
     box-shadow: 0 0 15px rgba(255, 159, 67, 0.7),
                 0 0 30px rgba(255, 209, 102, 0.4);
 }
-
-
-
 
 /* FLOATING SUNSET PARTICLES */
 
@@ -476,8 +440,6 @@ button:hover,
     }
 }
 
-
-
 /* SUNSET BACK TO TOP BUTTON */
 
 #backToTop {
@@ -509,8 +471,6 @@ button:hover,
     box-shadow: 0 0 20px #FF9F43;
 }
 
-
-
 /* SUNSET THEME TOGGLE */
 
 #themeToggle {
@@ -529,7 +489,6 @@ button:hover,
     transform: translateY(-3px);
     box-shadow: 0 0 15px #FF9F43;
 }
-
 
 /* LIGHT SUNSET MODE */
 
@@ -575,7 +534,6 @@ body.light-mode .subtitle {
     color: #C76B32;
 }
 
-
 /* SUNSET SKILL PROGRESS BAR */
 
 .skill-bar {
@@ -599,8 +557,6 @@ body.light-mode .subtitle {
     border-radius: 20px;
     transition: width 1.5s ease;
 }
-
-
 
 /* SUNSET CONTACT COPY BUTTONS */
 
